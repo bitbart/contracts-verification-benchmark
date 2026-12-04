@@ -33,7 +33,7 @@ assets-inc-onlyif-withdraw,v6,0,
 assets-inc-onlyif-withdraw,v7,0,
 assets-inc-onlyif-withdraw,v8,0,
 assets-inc-onlyif-withdraw,v9,0,
-credit-dec-onlyif-withdraw,v1,0,"A call to `withdraw` by a user B may lead to a reentrant call to `deposit` by another user A." 
+credit-dec-onlyif-withdraw,v1,0,"A call to `withdraw` by a user B may lead to a reentrant call to `deposit` by another user A."
 credit-dec-onlyif-withdraw,v10,0,
 credit-dec-onlyif-withdraw,v11,0,
 credit-dec-onlyif-withdraw,v12,0,
