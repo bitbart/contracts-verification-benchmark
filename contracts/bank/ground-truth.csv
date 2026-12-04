@@ -316,7 +316,7 @@ withdraw-additivity,v16,0,
 withdraw-additivity,v17,0,
 withdraw-additivity,v2,0,
 withdraw-additivity,v3,0,"withdraw(n1) withdraw(n2) with n1+n2 exceeding opLimit."
-withdraw-additivity,v4,0
+withdraw-additivity,v4,0,
 withdraw-additivity,v5,0,
 withdraw-additivity,v6,0,
 withdraw-additivity,v7,0,
