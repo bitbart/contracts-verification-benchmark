@@ -271,7 +271,7 @@ exists-unique-credit-change,v6,0,
 exists-unique-credit-change,v7,0,"deposit updates credits of msg.sender and owner"
 exists-unique-credit-change,v8,0,
 exists-unique-credit-change,v9,0,"Deposit is non-reentrant."
-no-frozen-assets,v1,0,"all the creditors have a receive method that reverts" 
+no-frozen-assets,v1,0,"all the creditors have a receive method that reverts"
 no-frozen-assets,v10,0,
 no-frozen-assets,v11,0,
 no-frozen-assets,v12,0,
