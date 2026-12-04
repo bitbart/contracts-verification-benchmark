@@ -312,8 +312,8 @@ withdraw-additivity,v12,0,
 withdraw-additivity,v13,0,
 withdraw-additivity,v14,0,
 withdraw-additivity,v15,0,"The variable opsInCurrentBlock changes"
-withdraw-additivity,v16,0
-withdraw-additivity,v17,0
+withdraw-additivity,v16,0,
+withdraw-additivity,v17,0,
 withdraw-additivity,v2,0,
 withdraw-additivity,v3,0,"withdraw(n1) withdraw(n2) with n1+n2 exceeding opLimit."
 withdraw-additivity,v4,0
