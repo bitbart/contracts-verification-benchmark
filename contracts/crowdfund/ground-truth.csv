@@ -276,7 +276,7 @@ no-wd-if-no-goal,v11,1,
 owner-not-change,v11,1,
 owner-only-recv,v11,0,
 reclaim-even-if-msgvalue,v11,0,
-reclaim-not-revert,v11,0,"External call myaay revert."
+reclaim-not-revert,v11,0,"External call may revert."
 reclaim-own-funds,v11,0,
 wd-empties-balance,v11,0,
 wd-full-balance,v11,0,
