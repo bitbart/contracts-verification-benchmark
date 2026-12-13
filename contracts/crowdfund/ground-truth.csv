@@ -42,7 +42,7 @@ no-wd-if-no-goal,v2,1,
 owner-not-change,v2,1,
 owner-only-recv,v2,1,"Donation period never ends so reclaims can't happen."
 reclaim-even-if-msgvalue,v2,0,
-reclaim-not-revert,v2,0,"Reclaim phase can never be reached."
+reclaim-not-revert,v2,1,"Donation phase never ends, so the property holds vacuously (donation phase ending is in the antecedent of an implication)."
 reclaim-own-funds,v2,1,
 wd-empties-balance,v2,0,
 wd-full-balance,v2,0,

@@ -20,8 +20,9 @@ contract Crowdfund {
         if (block.number <= end_donate)
             donation[msg.sender] += msg.value;
         else {
-            (succ,) = msg.sender.call{value: msg.value*2}("");
+            (succ,) = msg.sender.call{value: msg.value + (msg.value > donation[msg.sender] ? donation[msg.sender] : msg.value)}("");
             require(succ, "external call");
+            donation[msg.sender] -= (msg.value > donation[msg.sender] ? donation[msg.sender] : msg.value);
         }
     }
 
