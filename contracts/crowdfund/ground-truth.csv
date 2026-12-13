@@ -30,7 +30,7 @@ donate-bal-inc,v2,1,
 donate-not-dec-donation,v2,1,
 donate-not-revert,v2,0,
 donate-not-revert-overflow,v2,1,
-donation-dec-onlyif-reclaim,v2,0,"Reentrant call to other methods during `reclaim`."
+donation-dec-onlyif-reclaim,v2,1,"`reclaim` can never be called.""
 donation-inc-onlyif-donate,v2,1,
 exists-unique-donation-change,v2,0,
 goal-not-change,v2,1,
