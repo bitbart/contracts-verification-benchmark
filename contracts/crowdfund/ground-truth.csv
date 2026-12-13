@@ -224,7 +224,7 @@ no-wd-if-no-goal,v9,1,
 owner-not-change,v9,1,
 owner-only-recv,v9,0,"`donate` sends funds back to the sender."
 reclaim-even-if-msgvalue,v9,0,
-reclaim-not-revert,v9,0,"`donation` always reverts, but the contract may withhold funds."
+reclaim-not-revert,v9,0,"`donation` is never updated."
 reclaim-own-funds,v9,1,
 wd-empties-balance,v9,0,
 wd-full-balance,v9,0,
@@ -237,7 +237,7 @@ bal-decr-onlyif-wd-reclaim,v10,1,
 donate-bal-inc,v10,1,
 donate-not-dec-donation,v10,1,
 donate-not-revert,v10,0,
-donate-not-revert-overflow,v10,0,"The reentrancy guard will revert a call to a non-reentrant method while another call to a non-reentrant method is ongoing."
+donate-not-revert-overflow,v10,1,"`donate` makes no external call so the reentrancy guard won't make it revert."
 donation-dec-onlyif-reclaim,v10,1,
 donation-inc-onlyif-donate,v10,1,"Non-reentrant."
 exists-unique-donation-change,v10,0,
@@ -255,7 +255,7 @@ reclaim-own-funds,v10,0,
 wd-empties-balance,v10,1
 wd-full-balance,v10,0,
 wd-not-revert,v10,0,
-wd-not-revert-EOA,v10,0,"The reentrancy guard will revert a call to a non-reentrant method while another call to a non-reentrant method is ongoing."
+wd-not-revert-EOA,v10,1,"The external call cannot make a reentrant call that would trigger a revert."
 wd-onlyif-goal-reached,v10,1,
 wd-transfer-to-owner,v10,0,
 
@@ -317,7 +317,7 @@ donate-not-dec-donation,v13,1,
 donate-not-revert,v13,0,
 donate-not-revert-overflow,v13,1,
 donation-dec-onlyif-reclaim,v13,0,
-donation-inc-onlyif-donate,v13,0,"Allows for a reentrant call from another method."
+donation-inc-onlyif-donate,v13,1,"`donate` is vulnerable to an external call only after the donation phase has ended."
 exists-unique-donation-change,v13,0,
 goal-not-change,v13,1,
 msg-value-not-negative,v13,1,
@@ -536,7 +536,7 @@ no-wd-if-no-goal,v21,1,"All methods always revert."
 owner-not-change,v21,1,
 owner-only-recv,v21,1,"Nobody can receive ETH from this contract as all methods revert."
 reclaim-even-if-msgvalue,v21,0,"All methods always revert."
-reclaim-not-revert,v21,0,"All methods always revert."
+reclaim-not-revert,v21,1,"For this property to be false, a successful donation needs to be possible. The property holds vacuously."
 reclaim-own-funds,v21,1,"All methods always revert, so the property is vacuously true."
 wd-empties-balance,v21,1,"All methods always revert, so the property is vacuously true."
 wd-full-balance,v21,1,"All methods always revert, so the property is vacuously true."
