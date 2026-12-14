@@ -16,35 +16,74 @@ The contract handles the maturation (vesting) of native cryptocurrency for a giv
 ## Versions
 - **v1**: from [OpenZeppelin](https://github.com/OpenZeppelin/openzeppelin-contracts/blob/master/contracts/finance/VestingWallet.sol).
 - **v2**: releasable funds is over-approximated.
+- **v3**: balance is releasable even if the vesting scheme hasn't started yet.
+- **v4**: after a successful call to `release`, the beneficiary receives half of `releasable()` ETH.
+- **v5**: any caller to `release` can receive ETH from the contract.
+- **v6**: releasable grows quadratically.
+- **v7**: before the expiration of the scheme and after the start of the vesting scheme, the releasable amount goes from the total allocation to 0, instead of growing from 0 to the total allocation.
+- **v8**: all methods revert.
+- **v9**: `releasable` is linear for some values and flat for others.
+- **v10**: like v1, but ETH is sent using multiple calls.
+- **v11**: releasable grows linearly at 1 ETH/s.
+- **v12**: conforming to specification, but `released` is updated after ETH is sent.
 
-## Ground truth
-|        | benef-only-recv  | exp-all-rel      | ext-release-rel  | no-start-no-rel  | rel-grows-linear | rel-le-bal       | rel-strict-incr  | release-rel      |
-|--------|------------------|------------------|------------------|------------------|------------------|------------------|------------------|------------------|
-| **v1** | 1                | 1                | 1                | 1                | 1                | 1                | 1                | 1                |
-| **v2** | 1                | 0                | 1                | 1                | 1                | 0                | 1                | 1                |
- 
+## Verification data
+
+- [Ground truth](ground-truth.csv)
+- [Solcmc/z3](solcmc-z3.csv)
+- [Solcmc/Eldarica](solcmc-eld.csv)
+- [Certora](certora.csv)
 
 ## Experiments
 ### SolCMC
 #### Z3
-|        | benef-only-recv  | exp-all-rel      | ext-release-rel  | no-start-no-rel  | rel-grows-linear | rel-le-bal       | rel-strict-incr  | release-rel      |
-|--------|------------------|------------------|------------------|------------------|------------------|------------------|------------------|------------------|
-| **v1** | ND               | FN               | ND               | UNK              | ND               | FN               | ND               | ND               |
-| **v2** | ND               | UNK              | ND               | TP!              | ND               | TN               | ND               | ND               |
+|         | benef-only-recv  | exp-all-rel      | ext-release-rel  | no-start-no-rel  | rel-grows-linear | rel-le-bal       | rel-strict-incr  | release-rel      |
+|---------|------------------|------------------|------------------|------------------|------------------|------------------|------------------|------------------|
+| **v1** | UNK              | UNK              | UNK              | UNK              | UNK              | FN               | TN               | UNK              |
+| **v10** | UNK              | UNK              | UNK              | TP!              | UNK              | FN               | UNK              | UNK              |
+| **v11** | UNK              | UNK              | UNK              | TP!              | UNK              | UNK              | FP!              | UNK              |
+| **v12** | UNK              | UNK              | UNK              | UNK              | UNK              | UNK              | UNK              | UNK              |
+| **v2** | UNK              | FN               | UNK              | TP!              | UNK              | TN               | UNK              | UNK              |
+| **v3** | UNK              | UNK              | UNK              | UNK              | UNK              | FN               | UNK              | UNK              |
+| **v4** | UNK              | UNK              | UNK              | UNK              | UNK              | FN               | UNK              | UNK              |
+| **v5** | UNK              | UNK              | UNK              | TP!              | UNK              | FN               | UNK              | UNK              |
+| **v6** | UNK              | UNK              | UNK              | TP!              | UNK              | FN               | UNK              | UNK              |
+| **v7** | UNK              | UNK              | UNK              | TP!              | UNK              | TP!              | UNK              | UNK              |
+| **v8** | TP!              | FP!              | TP!              | TP!              | TP!              | TP!              | FP!              | TP!              |
+| **v9** | UNK              | UNK              | UNK              | UNK              | UNK              | UNK              | UNK              | UNK              |
  
 
 #### Eldarica
-|        | benef-only-recv  | exp-all-rel      | ext-release-rel  | no-start-no-rel  | rel-grows-linear | rel-le-bal       | rel-strict-incr  | release-rel      |
-|--------|------------------|------------------|------------------|------------------|------------------|------------------|------------------|------------------|
-| **v1** | ND               | FN!              | ND               | TP!              | ND               | UNK              | ND               | ND               |
-| **v2** | ND               | TN!              | ND               | TP!              | ND               | UNK              | ND               | ND               |
+|         | benef-only-recv  | exp-all-rel      | ext-release-rel  | no-start-no-rel  | rel-grows-linear | rel-le-bal       | rel-strict-incr  | release-rel      |
+|---------|------------------|------------------|------------------|------------------|------------------|------------------|------------------|------------------|
+| **v1** | UNK              | UNK              | UNK              | UNK              | UNK              | UNK              | UNK              | UNK              |
+| **v10** | UNK              | UNK              | UNK              | UNK              | UNK              | UNK              | UNK              | UNK              |
+| **v11** | FN!              | FN!              | FN!              | TP!              | UNK              | TN!              | FP!              | FN!              |
+| **v12** | UNK              | UNK              | UNK              | UNK              | UNK              | UNK              | UNK              | UNK              |
+| **v2** | UNK              | UNK              | UNK              | UNK              | UNK              | UNK              | UNK              | UNK              |
+| **v3** | UNK              | UNK              | UNK              | UNK              | UNK              | UNK              | UNK              | UNK              |
+| **v4** | UNK              | UNK              | UNK              | UNK              | UNK              | UNK              | UNK              | UNK              |
+| **v5** | UNK              | UNK              | UNK              | UNK              | UNK              | UNK              | UNK              | UNK              |
+| **v6** | UNK              | UNK              | UNK              | UNK              | UNK              | UNK              | UNK              | UNK              |
+| **v7** | UNK              | UNK              | UNK              | UNK              | UNK              | UNK              | UNK              | UNK              |
+| **v8** | TP!              | FP!              | TP!              | TP!              | TP!              | TP!              | FP!              | TP!              |
+| **v9** | UNK              | UNK              | UNK              | UNK              | UNK              | UNK              | UNK              | UNK              |
  
 
-
 ### Certora
-|        | benef-only-recv  | exp-all-rel      | ext-release-rel  | no-start-no-rel  | rel-grows-linear | rel-le-bal       | rel-strict-incr  | release-rel      |
-|--------|------------------|------------------|------------------|------------------|------------------|------------------|------------------|------------------|
-| **v1** | ND               | FN               | ND               | TP!              | ND               | TP!              | FN               | ND               |
-| **v2** | ND               | TN               | ND               | TP!              | ND               | TN               | FN               | ND               |
+|         | benef-only-recv  | exp-all-rel      | ext-release-rel  | no-start-no-rel  | rel-grows-linear | rel-le-bal       | rel-strict-incr  | release-rel      |
+|---------|------------------|------------------|------------------|------------------|------------------|------------------|------------------|------------------|
+| **v1** | TP!              | TP!              | TP!              | TP!              | TN               | TP!              | TN               | TP!              |
+| **v10** | TP!              | TP!              | FN               | TP!              | TN               | TP!              | TN               | FN               |
+| **v11** | TP!              | TP!              | TP!              | TP!              | FP!              | TN               | FP!              | TP!              |
+| **v12** | TP!              | TP!              | TP!              | TP!              | TN               | TP!              | TN               | TP!              |
+| **v2** | TP!              | FN               | TP!              | TP!              | TN               | TN               | TN               | TP!              |
+| **v3** | TP!              | TP!              | TP!              | TN               | TN               | TP!              | TN               | TP!              |
+| **v4** | TP!              | TP!              | TN               | TP!              | TN               | TP!              | TN               | TN               |
+| **v5** | ERR              | TP!              | ERR              | TP!              | TN               | TP!              | TN               | ERR              |
+| **v6** | TP!              | TP!              | TP!              | TP!              | TN               | TP!              | TN               | TP!              |
+| **v7** | TP!              | TP!              | TP!              | TP!              | TN               | TP!              | TN               | TP!              |
+| **v8** | TP!              | FP!              | TP!              | TP!              | ERR              | TP!              | ERR              | TP!              |
+| **v9** | TP!              | TP!              | TP!              | TP!              | TN               | TP!              | TN               | TP!              |
  
 

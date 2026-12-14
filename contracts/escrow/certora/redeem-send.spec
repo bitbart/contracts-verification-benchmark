@@ -1,22 +1,35 @@
-ghost mathint sent_b;
-ghost mathint sent_s;
+// after a successful call to `redeem`, either the buyer or the seller receives `deposit` ETH.
 
-hook CALL(uint g, address addr, uint value, uint argsOffset, uint argsLength, uint retOffset, uint retLength) uint rc {
-    if (addr == getBuyer()) {
-        sent_b = sent_b + value;
-    }
-    if (addr == getSeller()) {
-        sent_s = sent_s + value;
-    }
-}
-
-rule arbitrate_send {
+rule redeem_send {
     env e;
+    method f;
+    calldataarg args;
 
-    require(sent_b == 0 && sent_s == 0);
+    require(e.msg.sender != currentContract);
 
-    mathint deposit = getDeposit();
+    // trivial checks to rule out unrealistic scenarios
+    require(currentContract.buyer != currentContract);
+    require(currentContract.seller != currentContract);
+
+    require
+        (  f.selector == sig:approve_payment().selector
+        || f.selector == sig:refund().selector
+        || f.selector == sig:open_dispute().selector
+        || f.selector == sig:arbitrate(address).selector);
+    f(e,args);
+
+    mathint oldbal_b = nativeBalances[currentContract.buyer];
+    mathint oldbal_s = nativeBalances[currentContract.seller];
+
     redeem(e);
 
-    assert (sent_b == deposit || sent_s == deposit);
+    mathint newbal_b = nativeBalances[currentContract.buyer];
+    mathint newbal_s = nativeBalances[currentContract.seller];
+
+    mathint sent_b = newbal_b - oldbal_b;
+    mathint sent_s = newbal_s - oldbal_s;
+
+    assert
+        (  sent_b == to_mathint(currentContract.deposit)
+        || sent_s == to_mathint(currentContract.deposit));
 }

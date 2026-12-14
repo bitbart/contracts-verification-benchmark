@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: UNLICENSED
 pragma solidity ^0.8.18;
 
-/// @custom:version wrong timeout eth receiver.
+/// @custom:version `timeout` transfers balance to owner instead of verifier.
 contract Htlc {
     address payable public owner;  
     address payable public verifier;
@@ -21,18 +21,18 @@ contract Htlc {
     }
 
     function commit(bytes32 h) public payable {
-        require(msg.sender == owner);
-        require(msg.value >= fee);
-        require(!isCommitted);
+        require(msg.sender == owner, "sender");
+        require(msg.value >= fee, "fee");
+        require(!isCommitted, "is committed");
 
         hash = h;
         isCommitted = true;
     }
 
     function reveal(string memory s) public {
-        require(msg.sender == owner);
-        require(hashing(s) == hash);
-        require(isCommitted);       
+        require(msg.sender == owner, "sender");
+        require(hashing(s) == hash, "preimage");
+        require(isCommitted, "not committed");       
 
         uint _to_send = address(this).balance;       
         (bool success,) = owner.call{value: _to_send}("");
@@ -41,7 +41,7 @@ contract Htlc {
 
     function timeout() public {
         require(block.number > start + waitTime);
-        require(isCommitted);       
+        require(isCommitted, "not committed");       
 
         uint _to_send = address(this).balance;
         (bool success,) = owner.call{value: _to_send}("");

@@ -1,9 +1,7 @@
-
-/// wd-not-revert-EOA:
-/// a transaction `withdraw` is not reverted if
-/// the contract balance is greater than or equal to the goal,
-/// the donation phase has ended, and
-/// the `receiver` is an EOA.
+// a transaction `withdraw` is not reverted if
+// the contract balance is greater than or equal to the goal,
+// the donation phase has ended, and
+// the `receiver` is an EOA.
 
 
 hook CALL(uint g, address addr, uint value, uint argsOffset, uint argsLength, uint retOffset, uint retLength) uint rc {

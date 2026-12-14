@@ -18,7 +18,7 @@ contract HtlcTest is Test {
     uint256 waitTime;
     
     function setUp() public {
-        vm.deal(owner, FEE);
+        vm.deal(owner, FEE*2);
     }
 
     function test_wrong_preimage_reverts_v12() public {
@@ -29,7 +29,6 @@ contract HtlcTest is Test {
         bytes32 h = htlc.hashing(secret);
         htlc.commit{value: FEE}(h);
 
-        vm.expectRevert();
-        htlc.reveal("wrong");
+        htlc.reveal{value: FEE}("wrong");
     }
 }

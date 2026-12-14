@@ -1,7 +1,5 @@
-
-/// wd-empties-balance:
-/// after a non-reverting `withdraw`,
-/// the ETH balance of the Crowdfund contract is equal to zero.
+// after a non-reverting `withdraw`,
+// the ETH balance of the Crowdfund contract is equal to zero.
 
 
 rule wd_empties_balance {

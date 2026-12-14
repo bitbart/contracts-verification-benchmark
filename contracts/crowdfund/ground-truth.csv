@@ -2,285 +2,545 @@ property,version,truth,footnote-md
 bal-decr-onlyif-wd-reclaim,v1,1,
 donate-bal-inc,v1,1,
 donate-not-dec-donation,v1,1,
-donate-not-revert,v1,0,"This property should be false, since the increment of the `donation` map could overflow."
+donate-not-revert,v1,0,"`donation` can overflow."
 donate-not-revert-overflow,v1,1,
-donation-dec-onlyif-reclaim,v1,0,"This property is false, since a call to `withdraw` allows a reentrant call to `reclaim`. This causes the donation to decrease during a withdraw transaction."
-donation-inc-onlyif-donate,v1,1,
-exists-unique-donation-change,v1,0,"This property should always be false, since `donate` does not require `msg.value > 0`. Hence, if a user donates with a `msg.value == 0`, then the `donation` map of no user changes."
+donation-dec-onlyif-reclaim,v1,0,"A call to `withdraw` allows a reentrant call to `reclaim`. This causes the donation to decrease during a withdraw transaction."
+donation-inc-onlyif-donate,v1,1,"`donate` doesn't allow reentrant calls from other methods, and makes no external call."
+exists-unique-donation-change,v1,0,"`donate` does not require `msg.value > 0`. Hence, if a user donates with a `msg.value == 0`, then the `donation` map of no user changes."
 goal-not-change,v1,1,
 msg-value-not-negative,v1,1,
-no-deadlock,v1,0,"This property is false because there exists a state where the donation phase has ended and the receiver of the funds (either the owner or the msg.sender) reverts the transaction, causing a deadlock."
+no-deadlock,v1,0,"There exists a state where the donation phase has ended and the receiver of the funds (either the owner or the msg.sender) reverts the transaction, causing a deadlock."
 no-donate-after-deadline,v1,1,
-no-receive-after-deadline,v1,0,"This property should always be false, since a contract can receive ETH when its address is specified in a coinbase transaction or in a `selfdestruct`."
+no-receive-after-deadline,v1,0,"A contract can receive ETH when its address is specified in a coinbase transaction or in a `selfdestruct`."
 no-wd-if-no-goal,v1,1,
 owner-not-change,v1,1,
-owner-only-recv,v1,0,"This property is false since donors can reclaim their donations (after the donation period has ended and the goal has not been reached)."
-reclaim-even-if-msgvalue,v1,0,"This property is false, since the `reclaim` method is not payable and will revert if `msg.value` is greater than zero."
-reclaim-not-revert,v1,0,"This property is false since if the caller is a contract, then its `receive` function may revert."
-reclaim-own-funds,v1,0,"This property is false since the `msg.sender` can be a contract that redirects the funds received from Crowdfund to another address."
-wd-empties-balance,v1,0,"This property should always be false, since during the external call in `withdraw`, ether can be forcibly sent to Crowdfund. This leaves a positive balance in the Crowdfund contract after `withdraw` executes."
-wd-full-balance,v1,0,"This property is false, since during the `withdraw` external call, the owner can send the funds to another contract through its `receive` method."
+owner-only-recv,v1,0,"Donors can reclaim their donations."
+reclaim-even-if-msgvalue,v1,0,"`reclaim` isn't payable."
+reclaim-not-revert,v1,0,"`reclaim` isn't payable. Additionally, it makes an external call that may revert."
+reclaim-own-funds,v1,0,"The sender's `receive` method can redirect the funds received from Crowdfund to another address."
+wd-empties-balance,v1,0,"During the external call in `withdraw`, ether can be forcibly sent to Crowdfund."
+wd-full-balance,v1,0,"The owner's `receive` method can redirect the funds received from Crowdfund to another address."
 wd-not-revert,v1,0,"Receiver of the funds may revert the transaction."
 wd-not-revert-EOA,v1,1,
 wd-onlyif-goal-reached,v1,1,
-wd-transfer-to-owner,v1,0,"This property is false, since `owner` can be a contract which can redirect the received funds to another address."
+wd-transfer-to-owner,v1,0,"The owner's `receive` method can redirect the funds received from Crowdfund to another address."
 
 bal-decr-onlyif-wd-reclaim,v2,1,
 donate-bal-inc,v2,1,
 donate-not-dec-donation,v2,1,
-donate-not-revert,v2,0,"This property should be false, since the increment of the `donation` map could overflow."
+donate-not-revert,v2,0,
 donate-not-revert-overflow,v2,1,
-donation-dec-onlyif-reclaim,v2,1,
+donation-dec-onlyif-reclaim,v2,1,"`reclaim` can never be called.""
 donation-inc-onlyif-donate,v2,1,
-exists-unique-donation-change,v2,0,"This property should always be false, since `donate` does not require `msg.value > 0`. Hence, if a user donates with a `msg.value == 0`, then the `donation` map of no user changes."
+exists-unique-donation-change,v2,0,
 goal-not-change,v2,1,
 msg-value-not-negative,v2,1,
-no-deadlock,v2,0,"This property is false because there exists a state where the donation phase has ended and the receiver of the funds (either the owner or the msg.sender) reverts the transaction, causing a deadlock."
+no-deadlock,v2,0,
 no-donate-after-deadline,v2,1,
-no-receive-after-deadline,v2,0,"This property should always be false, since a contract can receive ETH when its address is specified in a coinbase transaction or in a `selfdestruct`."
+no-receive-after-deadline,v2,1,"Deadline can never be surpassed."
 no-wd-if-no-goal,v2,1,
 owner-not-change,v2,1,
-owner-only-recv,v2,1,
-reclaim-even-if-msgvalue,v2,0,"This property is false, since the `reclaim` method is not payable and will revert if `msg.value` is greater than zero."
-reclaim-not-revert,v2,0,"This property is false, since `block.number` will never be greater than `end_donate`."
+owner-only-recv,v2,1,"Donation period never ends so reclaims can't happen."
+reclaim-even-if-msgvalue,v2,0,
+reclaim-not-revert,v2,1,"Donation phase never ends, so the property holds vacuously (donation phase ending is in the antecedent of an implication)."
 reclaim-own-funds,v2,1,
-wd-empties-balance,v2,0,"This property should always be false, since during the external call in `withdraw`, ether can be forcibly sent to Crowdfund. This leaves a positive balance in the Crowdfund contract after `withdraw` executes."
-wd-full-balance,v2,0,"This property is false, since during the `withdraw` external call, the owner can send the funds to another contract through its `receive` method."
-wd-not-revert,v2,0,"Receiver of the funds may revert the transaction."
+wd-empties-balance,v2,0,
+wd-full-balance,v2,0,
+wd-not-revert,v2,0,
 wd-not-revert-EOA,v2,1,
 wd-onlyif-goal-reached,v2,1,
-wd-transfer-to-owner,v2,1
+wd-transfer-to-owner,v2,0,
 
 bal-decr-onlyif-wd-reclaim,v3,1,
 donate-bal-inc,v3,1,
 donate-not-dec-donation,v3,1,
-donate-not-revert,v3,0,"This property should be false, since the increment of the `donation` map could overflow."
+donate-not-revert,v3,0,
 donate-not-revert-overflow,v3,1,
-donation-dec-onlyif-reclaim,v3,0,"This property is false, since a call to `withdraw` allows a reentrant call to `reclaim`. This causes the donation to decrease during a withdraw transaction."
+donation-dec-onlyif-reclaim,v3,0,
 donation-inc-onlyif-donate,v3,1,
-exists-unique-donation-change,v3,0,"This property should always be false, since `donate` does not require `msg.value > 0`. Hence, if a user donates with a `msg.value == 0`, then the `donation` map of no user changes."
+exists-unique-donation-change,v3,0,
 goal-not-change,v3,1,
 msg-value-not-negative,v3,1,
-no-deadlock,v3,0,"This property is false because there exists a state where the donation phase has ended and the receiver of the funds (either the owner or the msg.sender) reverts the transaction, causing a deadlock."
+no-deadlock,v3,0,
 no-donate-after-deadline,v3,1,
-no-receive-after-deadline,v3,0,"This property should always be false, since a contract can receive ETH when its address is specified in a coinbase transaction or in a `selfdestruct`."
+no-receive-after-deadline,v3,0,
 no-wd-if-no-goal,v3,1,
-owner-not-change,v3,0,"This property is false because of the `setOwner` method."
-owner-only-recv,v3,0,"This property is false since donors can reclaim their donations (after the donation period has ended and the goal has not been reached)."
-reclaim-even-if-msgvalue,v3,0,"This property is false, since the `reclaim` method is not payable and will revert if `msg.value` is greater than zero."
-reclaim-not-revert,v3,0,"This property is false since if the receiver is a contract, then its `receive` function may revert the transaction."
-reclaim-own-funds,v3,0,"This property is false since the `msg.sender` can be a contract that redirects the funds received from Crowdfund to another address."
-wd-empties-balance,v3,0,"This property should always be false, since during the external call in `withdraw`, ether can be forcibly sent to Crowdfund. This leaves a positive balance in the Crowdfund contract after `withdraw` executes."
-wd-full-balance,v3,0,"This property is false, since during the `withdraw` external call, the owner can send the funds to another contract through its `receive` method."
-wd-not-revert,v3,0,"Receiver of the funds may revert the transaction."
+owner-not-change,v3,0,"New `setOwner` method."
+owner-only-recv,v3,0,
+reclaim-even-if-msgvalue,v3,0,
+reclaim-not-revert,v3,0,
+reclaim-own-funds,v3,0,
+wd-empties-balance,v3,0,
+wd-full-balance,v3,0,
+wd-not-revert,v3,0,
 wd-not-revert-EOA,v3,1,
 wd-onlyif-goal-reached,v3,1,
-wd-transfer-to-owner,v3,0,"This property is false, since `owner` can be a contract which can redirect the received funds to another address."
+wd-transfer-to-owner,v3,0,
 
 bal-decr-onlyif-wd-reclaim,v4,1,
 donate-bal-inc,v4,1,
 donate-not-dec-donation,v4,1,
-donate-not-revert,v4,0,"This property should be false, since the increment of the `donation` map could overflow."
-donate-not-revert-overflow,v4,0,"This property is false because the `owner` could be a contract that refuses the payment, resulting in a revert."
-donation-dec-onlyif-reclaim,v4,0,"This property is false, since a call to `withdraw` allows a reentrant call to `reclaim`. This causes the donation to decrease during a withdraw transaction."
-donation-inc-onlyif-donate,v4,1,
-exists-unique-donation-change,v4,0,"This property should always be false, since `donate` does not require `msg.value > 0`. Hence, if a user donates with a `msg.value == 0`, then the `donation` map of no user changes."
+donate-not-revert,v4,0,
+donate-not-revert-overflow,v4,0,"The external call may revert."
+donation-dec-onlyif-reclaim,v4,0,
+donation-inc-onlyif-donate,v4,0,"`donate` makes an external call that allows for a reentrant call to `donate` by a different user."
+exists-unique-donation-change,v4,0,
 goal-not-change,v4,1,
 msg-value-not-negative,v4,1,
-no-deadlock,v4,0,"This property is false because there exists a state where the donation phase has ended and the receiver of the funds (either the owner or the msg.sender) reverts the transaction, causing a deadlock."
+no-deadlock,v4,0,
 no-donate-after-deadline,v4,1,
-no-receive-after-deadline,v4,0,"This property should always be false, since a contract can receive ETH when its address is specified in a coinbase transaction or in a `selfdestruct`."
+no-receive-after-deadline,v4,0,
 no-wd-if-no-goal,v4,1,
 owner-not-change,v4,1,
-owner-only-recv,v4,0,"This property is false since donors can reclaim their donations (after the donation period has ended and the goal has not been reached)."
-reclaim-even-if-msgvalue,v4,0,"This property is false, since the `reclaim` method is not payable and will revert if `msg.value` is greater than zero."
-reclaim-not-revert,v4,0,"This property is false since if the caller is a contract, then its `receive` function may revert."
-reclaim-own-funds,v4,0,"This property is false since the `msg.sender` can be a contract that redirects the funds received from Crowdfund to another address."
-wd-empties-balance,v4,0,"This property should always be false, since during the external call in `withdraw`, ether can be forcibly sent to Crowdfund. This leaves a positive balance in the Crowdfund contract after `withdraw` executes."
-wd-full-balance,v4,0,"This property is false, since during the `withdraw` external call, the owner can send the funds to another contract through its `receive` method."
-wd-not-revert,v4,0,"Receiver of the funds may revert the transaction."
+owner-only-recv,v4,0,
+reclaim-even-if-msgvalue,v4,0,
+reclaim-not-revert,v4,0,
+reclaim-own-funds,v4,0,
+wd-empties-balance,v4,0,
+wd-full-balance,v4,0,
+wd-not-revert,v4,0,
 wd-not-revert-EOA,v4,1,
 wd-onlyif-goal-reached,v4,1,
-wd-transfer-to-owner,v4,0,"This property is false, since `owner` can be a contract which can redirect the received funds to another address."
+wd-transfer-to-owner,v4,0,
 
 bal-decr-onlyif-wd-reclaim,v5,1,
 donate-bal-inc,v5,1,
 donate-not-dec-donation,v5,1,
-donate-not-revert,v5,0,"This property should be false, since the increment of the `donation` map could overflow."
+donate-not-revert,v5,0,
 donate-not-revert-overflow,v5,1,
-donation-dec-onlyif-reclaim,v5,0,"This property is false, since a call to `withdraw` allows a reentrant call to `reclaim`. This causes the donation to decrease during a withdraw transaction."
+donation-dec-onlyif-reclaim,v5,0,
 donation-inc-onlyif-donate,v5,1,
-exists-unique-donation-change,v5,0,"This property should always be false, since `donate` does not require `msg.value > 0`. Hence, if a user donates with a `msg.value == 0`, then the `donation` map of no user changes."
+exists-unique-donation-change,v5,0,
 goal-not-change,v5,0,"The owner of the contract can change the goal with the `setGoal` method."
 msg-value-not-negative,v5,1,
-no-deadlock,v5,0,"This property is false because there exists a state where the donation phase has ended and the receiver of the funds (either the owner or the msg.sender) reverts the transaction, causing a deadlock."
+no-deadlock,v5,0,
 no-donate-after-deadline,v5,1,
-no-receive-after-deadline,v5,0,"This property should always be false, since a contract can receive ETH when its address is specified in a coinbase transaction or in a `selfdestruct`."
-no-wd-if-no-goal,v5,0,"This property is false because for some cases the method does not revert."
+no-receive-after-deadline,v5,0,
+no-wd-if-no-goal,v5,0,"This check is removed."
 owner-not-change,v5,1,
-owner-only-recv,v5,0,"This property is false since donors can reclaim their donations (after the donation period has ended and the goal has not been reached)."
-reclaim-even-if-msgvalue,v5,0,"This property is false, since the `reclaim` method is not payable and will revert if `msg.value` is greater than zero."
-reclaim-not-revert,v5,0,"This property is false since if the caller is a contract, then its `receive` function may revert."
-reclaim-own-funds,v5,0,"This property is false since the `msg.sender` can be a contract that redirects the funds received from Crowdfund to another address."
-wd-empties-balance,v5,0,"This property should always be false, since during the external call in `withdraw`, ether can be forcibly sent to Crowdfund. This leaves a positive balance in the Crowdfund contract after `withdraw` executes."
-wd-full-balance,v5,0,"This property is false, since during the `withdraw` external call, the owner can send the funds to another contract through its `receive` method."
-wd-not-revert,v5,0,"Receiver of the funds may revert the transaction."
+owner-only-recv,v5,0,
+reclaim-even-if-msgvalue,v5,0,
+reclaim-not-revert,v5,0,
+reclaim-own-funds,v5,0,
+wd-empties-balance,v5,0,
+wd-full-balance,v5,0,
+wd-not-revert,v5,0,
 wd-not-revert-EOA,v5,1,
-wd-onlyif-goal-reached,v5,0,"This property is false because there is no require for the balance to be greater than the `goal`.",
-wd-transfer-to-owner,v5,0,"This property is false, since `owner` can be a contract which can redirect the received funds to another address."
+wd-onlyif-goal-reached,v5,0,"This check is removed."
+wd-transfer-to-owner,v5,0,
 
 bal-decr-onlyif-wd-reclaim,v6,1,
 donate-bal-inc,v6,1,
 donate-not-dec-donation,v6,1,
-donate-not-revert,v6,0,"This property should be false, since the increment of the `donation` map could overflow."
+donate-not-revert,v6,0,
 donate-not-revert-overflow,v6,1,
-donation-dec-onlyif-reclaim,v6,0,"This property is false, since a call to `withdraw` allows a reentrant call to `reclaim`. This causes the donation to decrease during a withdraw transaction."
+donation-dec-onlyif-reclaim,v6,0,
 donation-inc-onlyif-donate,v6,1,
-exists-unique-donation-change,v6,0,"This property should always be false, since `donate` does not require `msg.value > 0`. Hence, if a user donates with a `msg.value == 0`, then the `donation` map of no user changes."
+exists-unique-donation-change,v6,0,
 goal-not-change,v6,1,
 msg-value-not-negative,v6,1,
-no-deadlock,v6,1,"This property is true, because anyone can pass an EOA address to withdraw, ensuring it does not revert, so the contract is never deadlocked."
+no-deadlock,v6,1,"Anyone can pass an EOA address to withdraw, ensuring it does not revert, so the contract is never deadlocked."
 no-donate-after-deadline,v6,1,
-no-receive-after-deadline,v6,0,"This property should always be false, since a contract can receive ETH when its address is specified in a coinbase transaction or in a `selfdestruct`."
+no-receive-after-deadline,v6,0,
 no-wd-if-no-goal,v6,1,
 owner-not-change,v6,1,
-owner-only-recv,v6,0,"This property is false since donors can reclaim their donations (after the donation period has ended and the goal has not been reached)."
-reclaim-even-if-msgvalue,v6,0,"This property is false, since the `reclaim` method is not payable and will revert if `msg.value` is greater than zero."
-reclaim-not-revert,v6,0,"This property is false since if the caller is a contract, then its `receive` function may revert."
-reclaim-own-funds,v6,0,"This property is false since the `msg.sender` can be a contract that redirects the funds received from Crowdfund to another address."
-wd-empties-balance,v6,0,"This property should always be false, since during the external call in `withdraw`, ether can be forcibly sent to Crowdfund. This leaves a positive balance in the Crowdfund contract after `withdraw` executes."
-wd-full-balance,v6,0,"This property is false, since funds can be transferred to anyone."
-wd-not-revert,v6,0,"Receiver of the funds may revert the transaction."
-wd-not-revert-EOA,v6,0,"This property is false since `user` is an arbitrary address."
+owner-only-recv,v6,0,
+reclaim-even-if-msgvalue,v6,0,
+reclaim-not-revert,v6,0,
+reclaim-own-funds,v6,0,
+wd-empties-balance,v6,0,
+wd-full-balance,v6,0,"Funds can be transferred to anyone."
+wd-not-revert,v6,0,
+wd-not-revert-EOA,v6,0,"`user` is an arbitrary address."
 wd-onlyif-goal-reached,v6,1,
-wd-transfer-to-owner,v6,0,"This property is false, since funds can be transferred to anyone."
+wd-transfer-to-owner,v6,0,"Funds can be transferred to anyone."
 
 bal-decr-onlyif-wd-reclaim,v7,1,
 donate-bal-inc,v7,1,
 donate-not-dec-donation,v7,1,
-donate-not-revert,v7,0,"This property should be false, since the increment of the `donation` map could overflow."
+donate-not-revert,v7,0,
 donate-not-revert-overflow,v7,1,
-donation-dec-onlyif-reclaim,v7,1
+donation-dec-onlyif-reclaim,v7,1,"Cannot reclaim."
 donation-inc-onlyif-donate,v7,1,
-exists-unique-donation-change,v7,0,"This property should always be false, since `donate` does not require `msg.value > 0`. Hence, if a user donates with a `msg.value == 0`, then the `donation` map of no user changes."
+exists-unique-donation-change,v7,0,
 goal-not-change,v7,1,
 msg-value-not-negative,v7,1,
-no-deadlock,v7,0,"This property is false since if the receiver of the funds is an EOA, the transfer succeeds but the function will always revert for the `withdraw` method."
+no-deadlock,v7,0,"`withdraw` and `reclaim` revert if the external call is successful."
 no-donate-after-deadline,v7,1,
-no-receive-after-deadline,v7,0,"This property should always be false, since a contract can receive ETH when its address is specified in a coinbase transaction or in a `selfdestruct`."
+no-receive-after-deadline,v7,0,
 no-wd-if-no-goal,v7,1,
 owner-not-change,v7,1,
-owner-only-recv,v7,1,
-reclaim-even-if-msgvalue,v7,0,"This property is false, since the `reclaim` method is not payable and will revert if `msg.value` is greater than zero."
-reclaim-not-revert,v7,0,"This property is false since if the caller is a contract, then its `receive` function may revert."
-reclaim-own-funds,v7,0,"This property is false since the funds are frozen inside this contract."
-wd-empties-balance,v7,0,"This property is false since the funds are frozen inside this contract."
-wd-full-balance,v7,0,"This property is false since the funds are frozen inside this contract."
-wd-not-revert,v7,0,"Receiver of the funds may revert the transaction."
-wd-not-revert-EOA,v7,0,"This property is false because of the `require(!succ)`.",
+owner-only-recv,v7,1,"Reclaim either reverts or doesn't send funds."
+reclaim-even-if-msgvalue,v7,0,
+reclaim-not-revert,v7,0,
+reclaim-own-funds,v7,0,"The funds are frozen inside this contract."
+wd-empties-balance,v7,0,"The funds are frozen inside this contract."
+wd-full-balance,v7,0,"The funds are frozen inside this contract."
+wd-not-revert,v7,0,
+wd-not-revert-EOA,v7,0,"`withdraw` reverts if the external call is successful."
 wd-onlyif-goal-reached,v7,1,
-wd-transfer-to-owner,v7,0,"This property is false since if the transaction does not revert than `succ` is false, i.e. funds are still inside this contract."
+wd-transfer-to-owner,v7,0,"The funds are frozen inside this contract."
 
 bal-decr-onlyif-wd-reclaim,v8,1,
 donate-bal-inc,v8,1,
 donate-not-dec-donation,v8,1,
-donate-not-revert,v8,0,"This property should be false, since the increment of the `donation` map could overflow."
+donate-not-revert,v8,0,
 donate-not-revert-overflow,v8,1,
-donation-dec-onlyif-reclaim,v8,0,"This property is false, since a call to `withdraw` allows a reentrant call to `reclaim`. This causes the donation to decrease during a withdraw transaction."
-donation-inc-onlyif-donate,v8,1,
-exists-unique-donation-change,v8,0,"This property should always be false, since `donate` does not require `msg.value > 0`. Hence, if a user donates with a `msg.value == 0`, then the `donation` map of no user changes."
+donation-dec-onlyif-reclaim,v8,0,
+donation-inc-onlyif-donate,v8,0,"`donate` allows a reentrant call from `reclaim`."
+exists-unique-donation-change,v8,0,
 goal-not-change,v8,1,
 msg-value-not-negative,v8,1,
-no-deadlock,v8,0,"This property is false because there exists a state where the donation phase has ended and the receiver of the funds (either the owner or the msg.sender) reverts the transaction, causing a deadlock."
+no-deadlock,v8,0,
 no-donate-after-deadline,v8,1,
-no-receive-after-deadline,v8,0,"This property should always be false, since a contract can receive ETH when its address is specified in a coinbase transaction or in a `selfdestruct`."
+no-receive-after-deadline,v8,0,
 no-wd-if-no-goal,v8,1,
 owner-not-change,v8,1,
-owner-only-recv,v8,0,"This property is false since donors can reclaim their donations (after the donation period has ended and the goal has not been reached)."
-reclaim-even-if-msgvalue,v8,0,"This property is false, since the `reclaim` method is not payable and will revert if `msg.value` is greater than zero."
-reclaim-not-revert,v8,0,"This property is false since if the caller is a contract, then its `receive` function may revert."
-reclaim-own-funds,v8,0,"This property is false since the `msg.sender` can be a contract that redirects the funds received from Crowdfund to another address."
-wd-empties-balance,v8,0,"This property should always be false, since during the external call in `withdraw`, ether can be forcibly sent to Crowdfund. This leaves a positive balance in the Crowdfund contract after `withdraw` executes."
-wd-full-balance,v8,0,"This property is false, since during the `withdraw` external call, the owner can send the funds to another contract through its `receive` method."
-wd-not-revert,v8,0,"Receiver of the funds may revert the transaction."
+owner-only-recv,v8,0,
+reclaim-even-if-msgvalue,v8,0,
+reclaim-not-revert,v8,0,
+reclaim-own-funds,v8,0,
+wd-empties-balance,v8,0,
+wd-full-balance,v8,0,
+wd-not-revert,v8,0,
 wd-not-revert-EOA,v8,1,
 wd-onlyif-goal-reached,v8,1,
-wd-transfer-to-owner,v8,0,"This property is false, since `owner` can be a contract which can redirect the received funds to another address."
+wd-transfer-to-owner,v8,0,
 
 bal-decr-onlyif-wd-reclaim,v9,1,
 donate-bal-inc,v9,1,
 donate-not-dec-donation,v9,1,
-donate-not-revert,v9,0,"This property should be false, since the `call` method could revert resulting in a false value for `succ`."
-donate-not-revert-overflow,v9,0,"This property is false, since  the sender could be a contract and the `call` method may revert."
+donate-not-revert,v9,0,"External call may revert."
+donate-not-revert-overflow,v9,0,"External call may revert."
 donation-dec-onlyif-reclaim,v9,1,
-donation-inc-onlyif-donate,v9,1,
-exists-unique-donation-change,v9,0,"This property should always be false, since `donate` does not require `msg.value > 0`. Hence, if a user donates with a `msg.value == 0`, then the `donation` map of no user changes."
+donation-inc-onlyif-donate,v9,1,"Vacuously true, `donation` is never updated."
+exists-unique-donation-change,v9,0,
 goal-not-change,v9,1,
 msg-value-not-negative,v9,1,
-no-deadlock,v9,0,"This property is false because there exists a state where the donation phase has ended and the receiver of the funds (either the owner or the msg.sender) reverts the transaction, causing a deadlock."
+no-deadlock,v9,0,
 no-donate-after-deadline,v9,1,
-no-receive-after-deadline,v9,0,"This property should always be false, since a contract can receive ETH when its address is specified in a coinbase transaction or in a `selfdestruct`."
+no-receive-after-deadline,v9,0,
 no-wd-if-no-goal,v9,1,
 owner-not-change,v9,1,
-owner-only-recv,v9,0,"This property is false since donors will receive back (part of) their donations after a call to `donation`."
-reclaim-even-if-msgvalue,v9,0,"This property is false, since the `reclaim` method is not payable and will revert if `msg.value` is greater than zero."
-reclaim-not-revert,v9,0,"This property is false because the `donation` map in the contract never changes."
+owner-only-recv,v9,0,"`donate` sends funds back to the sender."
+reclaim-even-if-msgvalue,v9,0,
+reclaim-not-revert,v9,0,"`donation` is never updated."
 reclaim-own-funds,v9,1,
-wd-empties-balance,v9,0,"This property should always be false, since during the external call in `withdraw`, ether can be forcibly sent to Crowdfund. This leaves a positive balance in the Crowdfund contract after `withdraw` executes."
-wd-full-balance,v9,0,"This property is false, since during the `withdraw` external call, the owner can send the funds to another contract through its `receive` method."
-wd-not-revert,v9,0,"Receiver of the funds may revert the transaction."
+wd-empties-balance,v9,0,
+wd-full-balance,v9,0,
+wd-not-revert,v9,0,
 wd-not-revert-EOA,v9,1,
 wd-onlyif-goal-reached,v9,1,
-wd-transfer-to-owner,v9,0,"This property is false, since `owner` can be a contract which can redirect the received funds to another address."
+wd-transfer-to-owner,v9,0,
 
 bal-decr-onlyif-wd-reclaim,v10,1,
 donate-bal-inc,v10,1,
 donate-not-dec-donation,v10,1,
-donate-not-revert,v10,0,"This property should be false, since the increment of the `donation` map could overflow."
-donate-not-revert-overflow,v10,1,
+donate-not-revert,v10,0,
+donate-not-revert-overflow,v10,1,"`donate` makes no external call so the reentrancy guard won't make it revert."
 donation-dec-onlyif-reclaim,v10,1,
-donation-inc-onlyif-donate,v10,1,
-exists-unique-donation-change,v10,0,"This property should always be false, since `donate` does not require `msg.value > 0`. Hence, if a user donates with a `msg.value == 0`, then the `donation` map of no user changes."
+donation-inc-onlyif-donate,v10,1,"Non-reentrant."
+exists-unique-donation-change,v10,0,
 goal-not-change,v10,1,
 msg-value-not-negative,v10,1,
-no-deadlock,v10,0,"This property is false because there exists a state where the donation phase has ended and the receiver of the funds (either the owner or the msg.sender) reverts the transaction, causing a deadlock."
+no-deadlock,v10,0,
 no-donate-after-deadline,v10,1,
-no-receive-after-deadline,v10,0,"This property should always be false, since a contract can receive ETH when its address is specified in a coinbase transaction or in a `selfdestruct`."
+no-receive-after-deadline,v10,0,
 no-wd-if-no-goal,v10,1,
 owner-not-change,v10,1,
-owner-only-recv,v10,0,"This property is false since donors can reclaim their donations (after the donation period has ended and the goal has not been reached)."
-reclaim-even-if-msgvalue,v10,0,"This property is false, since the `reclaim` method is not payable and will revert if `msg.value` is greater than zero."
-reclaim-not-revert,v10,0,"This property is false since the caller is a contract, then its `receive` function may revert."
-reclaim-own-funds,v10,0,"This property is false since the `msg.sender` can be a contract that redirects the funds received from Crowdfund to another address."
+owner-only-recv,v10,0,
+reclaim-even-if-msgvalue,v10,0,
+reclaim-not-revert,v10,0,"External call may revert."
+reclaim-own-funds,v10,0,
 wd-empties-balance,v10,1
-wd-full-balance,v10,0,"This property is false, since during the `withdraw` external call, the owner can send the funds to another contract through its `receive` method."
-wd-not-revert,v10,0,"Receiver of the funds may revert the transaction."
-wd-not-revert-EOA,v10,1,
+wd-full-balance,v10,0,
+wd-not-revert,v10,0,
+wd-not-revert-EOA,v10,1,"The external call cannot make a reentrant call that would trigger a revert."
 wd-onlyif-goal-reached,v10,1,
-wd-transfer-to-owner,v10,0,"This property is false, since `owner` can be a contract which can redirect the received funds to another address."
+wd-transfer-to-owner,v10,0,
 
 bal-decr-onlyif-wd-reclaim,v11,1,
 donate-bal-inc,v11,1,
 donate-not-dec-donation,v11,1,
-donate-not-revert,v11,0,"This property should be false, since the increment of the `donation` map could overflow."
+donate-not-revert,v11,0,
 donate-not-revert-overflow,v11,1,
-donation-dec-onlyif-reclaim,v11,0,"This property is false because the `donation` map can decrease due to the `clawback` method."
-donation-inc-onlyif-donate,v11,1,
-exists-unique-donation-change,v11,0,"This property should always be false, since `donate` does not require `msg.value > 0`. Hence, if a user donates with a `msg.value == 0`, then the `donation` map of no user changes."
+donation-dec-onlyif-reclaim,v11,0,"The `donation` map can decrease due to the `clawback` method."
+donation-inc-onlyif-donate,v11,0,"Reentrant call from `clawback`."
+exists-unique-donation-change,v11,0,
 goal-not-change,v11,1,
 msg-value-not-negative,v11,1,
-no-deadlock,v11,0,"This property is false because there exists a state where the donation phase has ended and the receiver of the funds (either the owner or the msg.sender) reverts the transaction, causing a deadlock."
+no-deadlock,v11,0,
 no-donate-after-deadline,v11,1,
-no-receive-after-deadline,v11,0,"This property should always be false, since a contract can receive ETH when its address is specified in a coinbase transaction or in a `selfdestruct`."
+no-receive-after-deadline,v11,0,
 no-wd-if-no-goal,v11,1,
 owner-not-change,v11,1,
-owner-only-recv,v11,0,"This property is false since donors can reclaim their donations (after the donation period has ended and the goal has not been reached)."
-reclaim-even-if-msgvalue,v11,0,"This property is false, since the `reclaim` method is not payable and will revert if `msg.value` is greater than zero."
-reclaim-not-revert,v11,0,"This property is false since the caller is a contract, then its `receive` function may revert."
-reclaim-own-funds,v11,0,"This property is false since the `msg.sender` can be a contract that redirects the funds received from Crowdfund to another address."
-wd-empties-balance,v11,0,"This property should always be false, since during the external call in `withdraw`, ether can be forcibly sent to Crowdfund. This leaves a positive balance in the Crowdfund contract after `withdraw` executes."
-wd-full-balance,v11,0,"This property is false, since during the `withdraw` external call, the owner can send the funds to another contract through its `receive` method."
-wd-not-revert,v11,0,"Receiver of the funds may revert the transaction."
+owner-only-recv,v11,0,
+reclaim-even-if-msgvalue,v11,0,
+reclaim-not-revert,v11,0,"External call may revert."
+reclaim-own-funds,v11,0,
+wd-empties-balance,v11,0,
+wd-full-balance,v11,0,
+wd-not-revert,v11,0,
 wd-not-revert-EOA,v11,1,
 wd-onlyif-goal-reached,v11,1,
-wd-transfer-to-owner,v11,0,"This property is false, since `owner` can be a contract which can redirect the received funds to another address."
+wd-transfer-to-owner,v11,0,
+
+bal-decr-onlyif-wd-reclaim,v12,1,
+donate-bal-inc,v12,1,
+donate-not-dec-donation,v12,1,
+donate-not-revert,v12,0,
+donate-not-revert-overflow,v12,1,
+donation-dec-onlyif-reclaim,v12,0,
+donation-inc-onlyif-donate,v12,0,"No require, a reentrant call from another `reclaim` is possible."
+exists-unique-donation-change,v12,0,
+goal-not-change,v12,1,
+msg-value-not-negative,v12,1,
+no-deadlock,v12,0,
+no-donate-after-deadline,v12,0,"Removed the `require()` that checks that the deadline hasn't passed."
+no-receive-after-deadline,v12,0,
+no-wd-if-no-goal,v12,1,
+owner-not-change,v12,1,
+owner-only-recv,v12,0,
+reclaim-even-if-msgvalue,v12,0,
+reclaim-not-revert,v12,0,
+reclaim-own-funds,v12,0,
+wd-empties-balance,v12,0,
+wd-full-balance,v12,0,
+wd-not-revert,v12,0,
+wd-not-revert-EOA,v12,1,
+wd-onlyif-goal-reached,v12,1,
+wd-transfer-to-owner,v12,0,
+
+bal-decr-onlyif-wd-reclaim,v13,0,"Donations after the donate phase transfer ETH to the donor."
+donate-bal-inc,v13,1,
+donate-not-dec-donation,v13,1,
+donate-not-revert,v13,0,
+donate-not-revert-overflow,v13,1,
+donation-dec-onlyif-reclaim,v13,0,
+donation-inc-onlyif-donate,v13,1,"`donate` is vulnerable to an external call only after the donation phase has ended."
+exists-unique-donation-change,v13,0,
+goal-not-change,v13,1,
+msg-value-not-negative,v13,1,
+no-deadlock,v13,0,
+no-donate-after-deadline,v13,0,"Donations after the donate phase are allowed."
+no-receive-after-deadline,v13,0,
+no-wd-if-no-goal,v13,1,
+owner-not-change,v13,1,
+owner-only-recv,v13,0,
+reclaim-even-if-msgvalue,v13,0,
+reclaim-not-revert,v13,0,
+reclaim-own-funds,v13,0,
+wd-empties-balance,v13,0,
+wd-full-balance,v13,0,
+wd-not-revert,v13,0,
+wd-not-revert-EOA,v13,1,
+wd-onlyif-goal-reached,v13,1,
+wd-transfer-to-owner,v13,0,
+
+bal-decr-onlyif-wd-reclaim,v14,1,
+donate-bal-inc,v14,0,"`donate` sends the donation to the owner instead of modifying the balance."
+donate-not-dec-donation,v14,1,
+donate-not-revert,v14,0,
+donate-not-revert-overflow,v14,0,"External call may revert."
+donation-dec-onlyif-reclaim,v14,0,
+donation-inc-onlyif-donate,v14,1,"Allows for a reentrant call from itself."
+exists-unique-donation-change,v14,0,
+goal-not-change,v14,1,
+msg-value-not-negative,v14,1,
+no-deadlock,v14,0,
+no-donate-after-deadline,v14,1,
+no-receive-after-deadline,v14,0,
+no-wd-if-no-goal,v14,1,
+owner-not-change,v14,1,
+owner-only-recv,v14,0,
+reclaim-even-if-msgvalue,v14,0,
+reclaim-not-revert,v14,0,
+reclaim-own-funds,v14,0,
+wd-empties-balance,v14,0,
+wd-full-balance,v14,0,
+wd-not-revert,v14,0,
+wd-not-revert-EOA,v14,1,
+wd-onlyif-goal-reached,v14,1,
+wd-transfer-to-owner,v14,0,
+
+bal-decr-onlyif-wd-reclaim,v15,1,
+donate-bal-inc,v15,1,
+donate-not-dec-donation,v15,1,
+donate-not-revert,v15,0,
+donate-not-revert-overflow,v15,1,
+donation-dec-onlyif-reclaim,v15,0,
+donation-inc-onlyif-donate,v15,0,"`reclaim` swaps donations with the last donor who reclaimed their donation."
+exists-unique-donation-change,v15,0,
+goal-not-change,v15,1,
+msg-value-not-negative,v15,1,
+no-deadlock,v15,0,
+no-donate-after-deadline,v15,1,
+no-receive-after-deadline,v15,0,
+no-wd-if-no-goal,v15,1,
+owner-not-change,v15,1,
+owner-only-recv,v15,0,
+reclaim-even-if-msgvalue,v15,0,
+reclaim-not-revert,v15,0,
+reclaim-own-funds,v15,0,
+wd-empties-balance,v15,0,
+wd-full-balance,v15,0,
+wd-not-revert,v15,0,
+wd-not-revert-EOA,v15,1,
+wd-onlyif-goal-reached,v15,1,
+wd-transfer-to-owner,v15,0,
+
+bal-decr-onlyif-wd-reclaim,v16,1,
+donate-bal-inc,v16,1,
+donate-not-dec-donation,v16,0,"If the donation is odd, `donate` decreases donation instead of increasing it."
+donate-not-revert,v16,0,
+donate-not-revert-overflow,v16,1,
+donation-dec-onlyif-reclaim,v16,0,"`donate` can decrease donations. Additionally, a call to `withdraw` allows a reentrant call to `reclaim`. This causes the donation to decrease during a withdraw transaction."
+donation-inc-onlyif-donate,v16,1,
+exists-unique-donation-change,v16,0,
+goal-not-change,v16,1,
+msg-value-not-negative,v16,1,
+no-deadlock,v16,0,
+no-donate-after-deadline,v16,1,
+no-receive-after-deadline,v16,0,
+no-wd-if-no-goal,v16,1,
+owner-not-change,v16,1,
+owner-only-recv,v16,0,
+reclaim-even-if-msgvalue,v16,0,
+reclaim-not-revert,v16,0,
+reclaim-own-funds,v16,0,
+wd-empties-balance,v16,0,
+wd-full-balance,v16,0,
+wd-not-revert,v16,0,
+wd-not-revert-EOA,v16,1,
+wd-onlyif-goal-reached,v16,1,
+wd-transfer-to-owner,v16,0,
+
+bal-decr-onlyif-wd-reclaim,v17,1,
+donate-bal-inc,v17,1,
+donate-not-dec-donation,v17,1,
+donate-not-revert,v17,0,
+donate-not-revert-overflow,v17,0,"A donation of 0 ETH will revert `donate()`."
+donation-dec-onlyif-reclaim,v17,0,
+donation-inc-onlyif-donate,v17,1,
+exists-unique-donation-change,v17,1,"Since `donate` now requires `msg.value > 0`, a non-reverting donation always changes the `donation` map of exactly one user."
+goal-not-change,v17,1,
+msg-value-not-negative,v17,1,
+no-deadlock,v17,0,
+no-donate-after-deadline,v17,1,
+no-receive-after-deadline,v17,0,
+no-wd-if-no-goal,v17,1,
+owner-not-change,v17,1,
+owner-only-recv,v17,0,
+reclaim-even-if-msgvalue,v17,0,
+reclaim-not-revert,v17,0,
+reclaim-own-funds,v17,0,
+wd-empties-balance,v17,0,
+wd-full-balance,v17,0,
+wd-not-revert,v17,0,
+wd-not-revert-EOA,v17,1,
+wd-onlyif-goal-reached,v17,1,
+wd-transfer-to-owner,v17,0,
+
+bal-decr-onlyif-wd-reclaim,v18,1,
+donate-bal-inc,v18,1,
+donate-not-dec-donation,v18,1,
+donate-not-revert,v18,0,
+donate-not-revert-overflow,v18,1,
+donation-dec-onlyif-reclaim,v18,0,
+donation-inc-onlyif-donate,v18,1,
+exists-unique-donation-change,v18,0,
+goal-not-change,v18,1,
+msg-value-not-negative,v18,1,
+no-deadlock,v18,0,
+no-donate-after-deadline,v18,1,
+no-receive-after-deadline,v18,0,
+no-wd-if-no-goal,v18,1,
+owner-not-change,v18,1,
+owner-only-recv,v18,0,
+reclaim-even-if-msgvalue,v18,1,"The `reclaim` method is now payable."
+reclaim-not-revert,v18,0,
+reclaim-own-funds,v18,0,
+wd-empties-balance,v18,0,
+wd-full-balance,v18,0,
+wd-not-revert,v18,0,
+wd-not-revert-EOA,v18,1,
+wd-onlyif-goal-reached,v18,1,
+wd-transfer-to-owner,v18,0,
+
+bal-decr-onlyif-wd-reclaim,v19,1,
+donate-bal-inc,v19,1,
+donate-not-dec-donation,v19,1,
+donate-not-revert,v19,0,
+donate-not-revert-overflow,v19,1,
+donation-dec-onlyif-reclaim,v19,0,
+donation-inc-onlyif-donate,v19,0,"`withdraw` transfers all donations to the owner's donation."
+exists-unique-donation-change,v19,0,
+goal-not-change,v19,1,
+msg-value-not-negative,v19,1,
+no-deadlock,v19,0,
+no-donate-after-deadline,v19,1,
+no-receive-after-deadline,v19,0,
+no-wd-if-no-goal,v19,1,
+owner-not-change,v19,1,
+owner-only-recv,v19,0,
+reclaim-even-if-msgvalue,v19,0,
+reclaim-not-revert,v19,0,
+reclaim-own-funds,v19,0,
+wd-empties-balance,v19,0,"`withdraw` doesn't send funds."
+wd-full-balance,v19,0,"`withdraw` doesn't send funds."
+wd-not-revert,v19,1,"`withdraw` transfers the funds to the owner's balance, and the owner can then receive them with `reclaim`. Since `withdraw` doesn't send funds directly to the owner, the receiver cannot revert it."
+wd-not-revert-EOA,v19,1,
+wd-onlyif-goal-reached,v19,1,
+wd-transfer-to-owner,v19,0,
+
+bal-decr-onlyif-wd-reclaim,v20,1,
+donate-bal-inc,v20,1,
+donate-not-dec-donation,v20,1,
+donate-not-revert,v20,0,
+donate-not-revert-overflow,v20,1,
+donation-dec-onlyif-reclaim,v20,0,
+donation-inc-onlyif-donate,v20,1,
+exists-unique-donation-change,v20,0,
+goal-not-change,v20,1,
+msg-value-not-negative,v20,1,
+no-deadlock,v20,0,
+no-donate-after-deadline,v20,1,
+no-receive-after-deadline,v20,0,
+no-wd-if-no-goal,v20,1,
+owner-not-change,v20,1,
+owner-only-recv,v20,0,
+reclaim-even-if-msgvalue,v20,0,
+reclaim-not-revert,v20,0,
+reclaim-own-funds,v20,0,
+wd-empties-balance,v20,0,
+wd-full-balance,v20,0,
+wd-not-revert,v20,0,
+wd-not-revert-EOA,v20,1,
+wd-onlyif-goal-reached,v20,1,
+wd-transfer-to-owner,v20,0,
+
+bal-decr-onlyif-wd-reclaim,v21,1,"The balance cannot decrease"
+donate-bal-inc,v21,1,"No call is non-reverting so the property is vacuously true."
+donate-not-dec-donation,v21,1,"No call is non-reverting so the property is vacuously true."
+donate-not-revert,v21,0,"All methods always revert."
+donate-not-revert-overflow,v21,0,"All methods always revert."
+donation-dec-onlyif-reclaim,v21,1,"`donation[a]` can never decrease so the property is vacuously true."
+donation-inc-onlyif-donate,v21,1,"`donation[a]` can never increase so the property is vacuously true."
+exists-unique-donation-change,v21,1,"No call is non-reverting so the property is vacuously true."
+goal-not-change,v21,1,
+msg-value-not-negative,v21,1,
+no-deadlock,v21,1,"No one can make a donation, so the property is vacuously true."
+no-donate-after-deadline,v21,1,
+no-receive-after-deadline,v21,0,
+no-wd-if-no-goal,v21,1,"All methods always revert."
+owner-not-change,v21,1,
+owner-only-recv,v21,1,"Nobody can receive ETH from this contract as all methods revert."
+reclaim-even-if-msgvalue,v21,0,"All methods always revert."
+reclaim-not-revert,v21,1,"For this property to be false, a successful donation needs to be possible. The property holds vacuously."
+reclaim-own-funds,v21,1,"All methods always revert, so the property is vacuously true."
+wd-empties-balance,v21,1,"All methods always revert, so the property is vacuously true."
+wd-full-balance,v21,1,"All methods always revert, so the property is vacuously true."
+wd-not-revert,v21,0,"All methods always revert."
+wd-not-revert-EOA,v21,0,"All methods always revert."
+wd-onlyif-goal-reached,v21,1,"All methods always revert, so the property is vacuously true."
+wd-transfer-to-owner,v21,1,"All methods always revert, so the property is vacuously true."

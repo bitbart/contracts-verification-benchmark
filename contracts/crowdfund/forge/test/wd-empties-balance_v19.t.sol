@@ -1,0 +1,25 @@
+// SPDX-License-Identifier: UNLICENSED
+pragma solidity ^0.8.2;
+ 
+import {Test} from "forge-std/Test.sol";
+import {Crowdfund} from "../src/Crowdfund_v19.sol";
+
+contract EOA { receive() external payable { } }
+
+contract CrowdfundTest is Test {
+    function test_wd_empties_balance() public {
+        address donor = address(new EOA());
+        address payable owner = payable(address(new EOA()));
+
+        Crowdfund crowdfund = new Crowdfund(owner, block.timestamp+1, 1);
+
+        vm.deal(donor, 1);
+        vm.prank(donor); crowdfund.donate{value: 1}();
+        vm.roll(block.timestamp+100);
+
+        crowdfund.withdraw();
+        uint cbal = address(crowdfund).balance;
+
+        assertNotEq(cbal, 0);
+    }
+}

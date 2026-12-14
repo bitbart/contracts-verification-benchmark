@@ -1,4 +1,6 @@
-function check_no_donate_after_deadline() public payable {
+// calls to `donate` will revert if the donation phase has ended.
+
+function invariant() public payable {
     require(block.number > end_donate);
 
     donate();

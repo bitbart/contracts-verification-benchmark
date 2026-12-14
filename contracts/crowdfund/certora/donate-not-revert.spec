@@ -1,7 +1,5 @@
-
-/// donate-not-revert:
-/// a transaction `donate` is not reverted if
-/// the donation phase has not ended.
+// a transaction `donate` is not reverted if
+// the donation phase has not ended.
 
 rule donate_not_revert {
     env e;

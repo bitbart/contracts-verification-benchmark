@@ -1,15 +1,24 @@
-ghost mathint sent;
+// during a successful call to `arbitrate`, the contract sends the arbiter `fee` ETH.
 
-hook CALL(uint g, address addr, uint value, uint argsOffset, uint argsLength, uint retOffset, uint retLength) uint rc {
-    sent = sent + value;
-}
-
-rule arbitrate_send {
-    require sent == 0;
+rule arbitrate_send {   
 
     env e;
-    address a;
-    arbitrate(e, a);
+    require e.msg.sender == currentContract.arbiter;
 
-    assert sent == to_mathint(getFee());
+    address a;
+    require a == currentContract.seller || a == currentContract.buyer;
+
+    // trivial checks to rule out unrealistic scenarios
+    require(e.msg.sender != currentContract);
+    require a != currentContract;
+
+    mathint oldbal = nativeBalances[e.msg.sender];
+
+    currentContract.arbitrate(e, a);
+
+    mathint newbal = nativeBalances[e.msg.sender];
+
+    mathint sent = newbal - oldbal;
+
+    assert sent == to_mathint(currentContract.fee);
 }

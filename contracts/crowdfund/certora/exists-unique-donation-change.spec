@@ -1,7 +1,5 @@
-
-/// exists-unique-donation-change:
-/// after a non-reverting `donate` transaction to the Crowdfund contract,
-/// the donation of exactly one user has changed.
+// after a non-reverting `donate` transaction to the Crowdfund contract,
+// the donation of exactly one user has changed.
 
 rule exists_unique_donation_change {
     env e;

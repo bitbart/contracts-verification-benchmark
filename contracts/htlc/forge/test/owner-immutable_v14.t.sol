@@ -32,5 +32,6 @@ contract HtlcTest is Test {
         htlc.reveal{value: FEE}(secret);
 
         assertTrue(htlc.owner() == attacker);
+        assertFalse(htlc.owner() == owner);
     }
 }

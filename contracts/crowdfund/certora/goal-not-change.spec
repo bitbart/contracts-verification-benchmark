@@ -1,7 +1,5 @@
-
-/// goal-not-change:
-/// the value of `goal` does not change after its value is
-/// initialized in the constructor.
+// the value of `goal` does not change after its value is
+// initialized in the constructor.
 
 rule goal_not_change {
 

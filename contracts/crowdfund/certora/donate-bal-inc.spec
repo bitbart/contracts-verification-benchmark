@@ -1,7 +1,5 @@
-
-/// donate-bal-inc:
-/// a non-reverting call to `donate` 
-/// does not decrease the balance of the contract.
+// a non-reverting call to `donate` 
+// does not decrease the balance of the contract.
 
 rule donate_bal_inc {
     env e;

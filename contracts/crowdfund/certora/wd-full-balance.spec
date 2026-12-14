@@ -1,7 +1,5 @@
-
-/// wd-full-balance:
-/// after a non-reverting `withdraw`,
-/// the whole balance of the contract is sent to `owner`.
+// after a non-reverting `withdraw`,
+// the whole balance of the contract is sent to `owner`.
 
 rule wd_full_balance {
     env e;

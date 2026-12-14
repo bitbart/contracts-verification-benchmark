@@ -1,7 +1,5 @@
-
-/// bal-decr-onlyif-wd-reclaim:
-/// after the donation phase, if the contract balance decreases then
-/// either a successful `withdraw` or `reclaim` have been performed.
+// after the donation phase, if the contract balance decreases then
+// either a successful `withdraw` or `reclaim` have been performed.
 
 rule bal_decr_onlyif_wd_reclaim {
     env e;

@@ -1,7 +1,5 @@
-
-/// owner-not-change:
-/// the address `owner` does not change after its value is
-/// initialized in the constructor.
+// the address `owner` does not change after its value is
+// initialized in the constructor.
 
 rule owner_not_change {
     env e;

@@ -1,8 +1,9 @@
+// after a non-reverting `reclaim` by `msg.sender` A,
+// the ETH balance of A is increased by an amount equal to `donation[A]`
+// before `reclaim` was called.
 
-/// reclaim-own-funds:
-/// after a non-reverting `reclaim` by `msg.sender` A,
-/// the ETH balance of A is increased by an amount equal to `donation[A]`
-/// before `reclaim` was called.
+// Fails to take into account cases where the sender redirects the funds to another address upon receiving them, yielding false positives.
+// The test will still fail if the contract sends the wrong amount in a non-reverting call.
 
 rule reclaim_own_funds {
     env e;
@@ -18,9 +19,9 @@ rule reclaim_own_funds {
     mathint bal_A_prev = nativeBalances[e.msg.sender];
     mathint donation_A = currentContract.donation[e.msg.sender];
     
-    reclaim@withrevert(e);   
+    reclaim(e);   
 
     mathint bal_A_next = nativeBalances[e.msg.sender];
  
-    assert !lastReverted => bal_A_next == bal_A_prev + donation_A;
+    assert bal_A_next == bal_A_prev + donation_A;
 }

@@ -1,7 +1,7 @@
+// if `donation[A]` decreases after a transaction (of the Crowdfund contract),
+// then that transaction must be a `reclaim` where A is the sender.
 
-/// donation-dec-onlyif-reclaim:
-/// if `donation[A]` decreases after a transaction (of the Crowdfund contract),
-/// then that transaction must be a `reclaim` where A is the sender.
+// Fails to model reentrant calls, yielding false positives
 
 rule donation_dec_onlyif_reclaim {
     env e;

@@ -20,17 +20,17 @@ contract Htlc {
     }
 
     function commit(bytes32 h) public payable {
-        require(msg.sender == owner);
-        require(msg.value >= fee);
-        require(!isCommitted);
+        require(msg.sender == owner, "sender");
+        require(msg.value >= fee, "fee");
+        require(!isCommitted, "is committed");
 
         hash = h;
         isCommitted = true;
     }
 
     function reveal(string memory s) public {
-        require(hashing(s) == hash);
-        require(isCommitted);       
+        require(hashing(s) == hash, "preimage");
+        require(isCommitted, "not committed");       
 
         uint _to_send = address(this).balance;       
         (bool success,) = owner.call{value: _to_send}("");
@@ -39,7 +39,7 @@ contract Htlc {
 
     function timeout() public {
         require(block.number > start + waitTime);
-        require(isCommitted);       
+        require(isCommitted, "not committed");       
 
         uint _to_send = address(this).balance;
         (bool success,) = verifier.call{value: _to_send}("");

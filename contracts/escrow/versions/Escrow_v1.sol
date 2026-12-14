@@ -14,7 +14,7 @@ contract Escrow {
     uint immutable fee;
  
     modifier instate(State expected_state){         
-        require(state == expected_state);
+        require(state == expected_state, "state");
         _;
     }
  
@@ -22,9 +22,10 @@ contract Escrow {
     address recipient;  // recipient agreed or chosen by the arbiter
 
     constructor (address seller_, address arbiter_, uint fee_) payable {
-        require (seller_ != address(0) && arbiter_ != address(0));
-        require(fee_ < msg.value);    // The fee cannot be more than the deposit
+        require(seller_ != address(0) && arbiter_ != address(0), "address(0)");
+        require(fee_ < msg.value, "fee");    // The fee cannot be more than the deposit
 
+        deposit = msg.value;
         buyer = msg.sender;
         seller = seller_;
         arbiter = arbiter_;
@@ -33,37 +34,37 @@ contract Escrow {
     }
 
     function approve_payment() instate(State.AGREE) public {
-        require(msg.sender == buyer); 
+        require(msg.sender == buyer, "sender");
         state = State.REDEEM;
-        recipient = seller;      
+        recipient = seller;
     }
 
     function refund() instate(State.AGREE) public {
-        require(msg.sender == seller);
+        require(msg.sender == seller, "sender");
         state = State.REDEEM;
         recipient = buyer;
     }
 
     function open_dispute() instate(State.AGREE) public {
-        require(msg.sender == buyer || msg.sender == seller);
+        require(msg.sender == buyer || msg.sender == seller, "sender");
         state = State.DISPUTE;
     }
 
     function arbitrate(address dst) instate(State.DISPUTE) public {
-        require(msg.sender == arbiter);
-        require(dst == buyer || dst == seller);
+        require(msg.sender == arbiter, "sender");
+        require(dst == buyer || dst == seller, "dst");
     
         recipient = dst;
         state = State.REDEEM;
         deposit -= fee;
 
         (bool success,) = arbiter.call{value: fee}("");
-        require(success);
+        require(success, "external call");
     }
 
     function redeem() instate(State.REDEEM) public {
         state = State.END;
         (bool success,) = recipient.call{value: deposit}("");
-        require(success);
+        require(success, "external call");
     }
 }

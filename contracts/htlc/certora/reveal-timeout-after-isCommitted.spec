@@ -4,14 +4,22 @@
 
 rule reveal_timeout_after_isCommitted {
     env e;
-    calldataarg args;
+    string s;
     method f;
 
-    f(e, args);
+    bool wasCommitted = currentContract.isCommitted;
 
-    assert (
-        f.selector == sig:reveal(string).selector ||
-        f.selector == sig:timeout().selector
-    ) => currentContract.isCommitted;
+    // Maximum length allowed by the hashing function
+    require s.length <= 224;
 
+    require f.selector == sig:reveal(string).selector
+         || f.selector == sig:timeout().selector;
+
+    if(f.selector == sig:reveal(string).selector) {
+        reveal(e, s);
+    } else {
+        timeout(e);
+    }
+
+    assert wasCommitted;
 }

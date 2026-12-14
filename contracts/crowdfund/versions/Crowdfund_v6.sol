@@ -16,27 +16,27 @@ contract Crowdfund {
     }
     
     function donate() public payable {
-        require (block.number <= end_donate);
+        require(block.number <= end_donate, "end donate");
         donation[msg.sender] += msg.value;
     }
 
     function withdraw(address user) public {
-        require (block.number > end_donate);
-        require (address(this).balance >= goal);
+        require(block.number > end_donate, "end donate");
+        require(address(this).balance >= goal, "goal");
 
         (bool succ,) = user.call{value: address(this).balance}("");
-        require(succ);
+        require(succ, "external call");
     }
     
     function reclaim() public { 
-        require (block.number > end_donate);
-        require (address(this).balance < goal);
-        require (donation[msg.sender] > 0);
+        require(block.number > end_donate, "end donate");
+        require(address(this).balance < goal, "goal");
+        require(donation[msg.sender] > 0, "donation");
 
         uint amount = donation[msg.sender];
         donation[msg.sender] = 0;
 
         (bool succ,) = msg.sender.call{value: amount}("");
-        require(succ);
+        require(succ, "external call");
     }
 }

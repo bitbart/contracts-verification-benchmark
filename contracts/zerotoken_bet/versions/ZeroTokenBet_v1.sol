@@ -24,33 +24,33 @@ contract ZeroTokenBet {
     }
     
     function deposit() public {
-        require (block.number <= timeout_block);
-        require (msg.sender==b);
-        require (balance>=1); // needed for single run 
-        require (balance_b>=1);
+        require(block.number <= timeout_block, "timed out");
+        require(msg.sender == b, "sender");
+        require(balance >= 1, "no balance"); // needed for single run 
+        require(balance_b >= 1, "b no balance");
         balance_b = balance_b - 1;
         balance = balance + 1;
     }
 
     function win(address dst) public {
-        require (block.number <= timeout_block);
-        require (msg.sender==oracle);
-        require (dst==a || dst==b);
-        require (balance>=2);
+        require(block.number <= timeout_block, "timed out");
+        require(msg.sender == oracle, "sender");
+        require(dst==a || dst==b, "dst");
+        require(balance >= 2, "low balance");
         if (dst==a) { balance_a += balance; balance = 0; } 
         else if (dst==b) { balance_b += balance; balance = 0; }
     }
 
     function timeout() public {
-        require (block.number > timeout_block);
+        require(block.number > timeout_block, "not timed out");
 
 	// transfers 1 token to a
-        require (balance>=1);
+        require(balance >= 1, "no balance");
         balance_a += 1;
         balance -= 1;
 
 	// transfers 1 token to b
-        require (balance>=1);	
+        require(balance >= 1, "no balance");	
         balance_b += 1;
         balance -= 1;
    }    

@@ -1,0 +1,32 @@
+// SPDX-License-Identifier: UNLICENSED
+pragma solidity ^0.8.2;
+ 
+import {Test} from "forge-std/Test.sol";
+import {Escrow} from "../src/Escrow_v14.sol";
+
+contract EOA { receive() external payable { } }
+
+contract EscrowTest is Test {
+    function test_no_send_in_agree() public {
+        address seller = address(new EOA());
+        address buyer = address(new EOA());
+        address arbiter = address(new EOA());
+        vm.assume(buyer != address(0));
+        vm.assume(seller != address(0));
+        vm.assume(arbiter != address(0));
+        vm.deal(buyer, 10);
+
+        // constructor: (AGREE, 0)
+        vm.prank(buyer);
+        Escrow escrow = new Escrow{value: 5}(seller, arbiter, 2);
+
+        uint oldbal = address(0).balance;
+
+        // redeem: (END, seller)
+        vm.prank(seller);
+        escrow.redeem();
+
+        uint newbal = address(0).balance;
+        assertGt(newbal, oldbal);
+    }
+}

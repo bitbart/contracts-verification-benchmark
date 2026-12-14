@@ -1,8 +1,6 @@
-
-/// donate-not-revert-overflow:
-/// a transaction `donate` is not reverted if
-/// the donation phase has not ended and
-/// sum between the old and the current donation does not overflow.
+// a transaction `donate` is not reverted if
+// the donation phase has not ended and
+// sum between the old and the current donation does not overflow.
 
 rule donate_not_revert_overflow {
     env e;

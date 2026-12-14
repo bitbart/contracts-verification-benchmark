@@ -1,13 +1,7 @@
-// After a succesful `commit()` call, any immediate following calls to `commit()` must revert
+// After a succesful `commit()` call, any immediately following calls to `commit()` must revert
 
-/// @custom:ghost
-bool _succesful_commit;
-// State when new commit call
-bool _already_commit;
-
-/// @custom:preghost function commit
-_already_commit = _succesful_commit;
-
-/// @custom:postghost function commit
-assert(!_already_commit);
-_succesful_commit = true;
+function invariant(bytes32 h1, bytes32 h2) public {
+    commit(h1);
+    commit(h2);
+    assert(false);
+}
