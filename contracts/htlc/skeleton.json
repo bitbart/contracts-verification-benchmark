@@ -14,7 +14,7 @@
         "reveal-timeout-after-isCommitted": "A `reveal` or `timeout` transaction won't revert only if contract is in a committed state.",
         "reveal-transfer": "If a `reveal` transaction does not revert, `owner`'s balance must increase by at least the balance of the contract.",
         "reveal-zeroes-balance": "If a `reveal` transaction does not revert, it must completely drain the contract's balance.",
-        "sent-le-init-bal": "The overall amount transferred from the contract does not exceed the initial deposit..",
+        "sent-le-init-bal": "The overall amount transferred from the contract does not exceed the initial deposit.",
         "timeout-deadline": "If a `timeout` transaction does not revert, the transaction must have occurred at a block number greater than or equal to the contract's initial block plus `waitTime`.",
         "timeout-transfer": "If a `timeout` transaction does not revert, `verifier`'s balance must increase by at least the balance of the contract.",
         "timeout-zeroes-balance": "If a `timeout` transaction does not revert, it must completely drain the contract's balance.",

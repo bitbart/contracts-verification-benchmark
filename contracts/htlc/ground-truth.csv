@@ -227,7 +227,7 @@ reveal-zeroes-balance,v16,1,"`reveal` always reverts, and violating this propert
 reveal-zeroes-balance,v17,0,
 reveal-zeroes-balance,v18,0,
 reveal-zeroes-balance,v19,0,
-sent-le-init-bal,v1,0,"The contraxt can receive ETH when its address is specified in a coinbase transaction or in a `selfdestruct`."
+sent-le-init-bal,v1,0,"The contract can receive ETH when its address is specified in a coinbase transaction or in a `selfdestruct`."
 sent-le-init-bal,v2,0,
 sent-le-init-bal,v3,0,
 sent-le-init-bal,v4,0,
@@ -242,9 +242,9 @@ sent-le-init-bal,v12,0,
 sent-le-init-bal,v13,0,
 sent-le-init-bal,v14,0,
 sent-le-init-bal,v15,0,
-sent-le-init-bal,v16,0,
-sent-le-init-bal,v17,0,
-sent-le-init-bal,v18,0,
+sent-le-init-bal,v16,1,"The contract never sends funds (sent is always 0)."
+sent-le-init-bal,v17,0,"The contract never sends funds (sent is always 0)."
+sent-le-init-bal,v18,0,"The contract never sends funds (sent is always 0)."
 sent-le-init-bal,v19,0,
 timeout-deadline,v1,1,
 timeout-deadline,v2,1,
