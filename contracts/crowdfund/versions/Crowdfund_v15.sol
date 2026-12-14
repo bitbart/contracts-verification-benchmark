@@ -37,15 +37,14 @@ contract Crowdfund {
 
         uint amount = donation[msg.sender];
         if(oldDonor == address(0)) {
-            donation[msg.sender] = 0;
+            // donation[msg.sender] = 0;
         } else {
             donation[msg.sender] = donation[oldDonor];
             donation[oldDonor] = 0;
+            (bool succ,) = msg.sender.call{value: amount}("");
+            require(succ, "external call");
         }
         oldDonor = msg.sender;
-
-        (bool succ,) = msg.sender.call{value: amount}("");
-        require(succ, "external call");
     }
 }
 
