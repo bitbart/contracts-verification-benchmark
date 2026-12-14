@@ -39,9 +39,9 @@ The contract handles the maturation (vesting) of native cryptocurrency for a giv
 #### Z3
 |         | benef-only-recv  | exp-all-rel      | ext-release-rel  | no-start-no-rel  | rel-grows-linear | rel-le-bal       | rel-strict-incr  | release-rel      |
 |---------|------------------|------------------|------------------|------------------|------------------|------------------|------------------|------------------|
-| **v1** | UNK              | UNK              | UNK              | UNK              | UNK              | FN               | FN               | UNK              |
+| **v1** | UNK              | UNK              | UNK              | UNK              | UNK              | FN               | TN               | UNK              |
 | **v10** | UNK              | UNK              | UNK              | TP!              | UNK              | FN               | UNK              | UNK              |
-| **v11** | UNK              | UNK              | UNK              | TP!              | UNK              | UNK              | TP!              | UNK              |
+| **v11** | UNK              | UNK              | UNK              | TP!              | UNK              | UNK              | FP!              | UNK              |
 | **v12** | UNK              | UNK              | UNK              | UNK              | UNK              | UNK              | UNK              | UNK              |
 | **v2** | UNK              | FN               | UNK              | TP!              | UNK              | TN               | UNK              | UNK              |
 | **v3** | UNK              | UNK              | UNK              | UNK              | UNK              | FN               | UNK              | UNK              |
@@ -58,7 +58,7 @@ The contract handles the maturation (vesting) of native cryptocurrency for a giv
 |---------|------------------|------------------|------------------|------------------|------------------|------------------|------------------|------------------|
 | **v1** | UNK              | UNK              | UNK              | UNK              | UNK              | UNK              | UNK              | UNK              |
 | **v10** | UNK              | UNK              | UNK              | UNK              | UNK              | UNK              | UNK              | UNK              |
-| **v11** | FN!              | FN!              | FN!              | TP!              | UNK              | TN!              | UNK              | FN!              |
+| **v11** | FN!              | FN!              | FN!              | TP!              | UNK              | TN!              | FP!              | FN!              |
 | **v12** | UNK              | UNK              | UNK              | UNK              | UNK              | UNK              | UNK              | UNK              |
 | **v2** | UNK              | UNK              | UNK              | UNK              | UNK              | UNK              | UNK              | UNK              |
 | **v3** | UNK              | UNK              | UNK              | UNK              | UNK              | UNK              | UNK              | UNK              |
@@ -73,16 +73,16 @@ The contract handles the maturation (vesting) of native cryptocurrency for a giv
 ### Certora
 |         | benef-only-recv  | exp-all-rel      | ext-release-rel  | no-start-no-rel  | rel-grows-linear | rel-le-bal       | rel-strict-incr  | release-rel      |
 |---------|------------------|------------------|------------------|------------------|------------------|------------------|------------------|------------------|
-| **v1** | TP!              | TP!              | TP!              | TP!              | TP!              | TP!              | TP!              | TP!              |
-| **v10** | TP!              | TP!              | FN               | TP!              | TP!              | TP!              | TP!              | FN               |
-| **v11** | TP!              | TP!              | TP!              | TP!              | TP!              | TN               | TP!              | TP!              |
-| **v12** | TP!              | TP!              | TP!              | TP!              | ERR              | TP!              | TP!              | TP!              |
-| **v2** | TP!              | FN               | TP!              | TP!              | TP!              | TN               | TP!              | TP!              |
-| **v3** | TP!              | TP!              | TP!              | TN               | TP!              | TP!              | TP!              | TP!              |
-| **v4** | TP!              | TP!              | TN               | TP!              | TP!              | TP!              | TP!              | TN               |
-| **v5** | ERR              | TP!              | ERR              | TP!              | ERR              | TP!              | TP!              | ERR              |
-| **v6** | TP!              | TP!              | TP!              | TP!              | TN               | TP!              | FN               | TP!              |
-| **v7** | TP!              | TP!              | TP!              | TP!              | ERR              | TP!              | TN               | TP!              |
+| **v1** | TP!              | TP!              | TP!              | TP!              | TN               | TP!              | TN               | TP!              |
+| **v10** | TP!              | TP!              | FN               | TP!              | TN               | TP!              | TN               | FN               |
+| **v11** | TP!              | TP!              | TP!              | TP!              | FP!              | TN               | FP!              | TP!              |
+| **v12** | TP!              | TP!              | TP!              | TP!              | TN               | TP!              | TN               | TP!              |
+| **v2** | TP!              | FN               | TP!              | TP!              | TN               | TN               | TN               | TP!              |
+| **v3** | TP!              | TP!              | TP!              | TN               | TN               | TP!              | TN               | TP!              |
+| **v4** | TP!              | TP!              | TN               | TP!              | TN               | TP!              | TN               | TN               |
+| **v5** | ERR              | TP!              | ERR              | TP!              | TN               | TP!              | TN               | ERR              |
+| **v6** | TP!              | TP!              | TP!              | TP!              | TN               | TP!              | TN               | TP!              |
+| **v7** | TP!              | TP!              | TP!              | TP!              | TN               | TP!              | TN               | TP!              |
 | **v8** | TP!              | FP!              | TP!              | TP!              | ERR              | TP!              | ERR              | TP!              |
 | **v9** | TP!              | TP!              | TP!              | TP!              | TN               | TP!              | TN               | TP!              |
  
