@@ -19,7 +19,7 @@ contract Crowdfund {
         require(block.number <= end_donate, "end donate");
 
         donation[msg.sender] += msg.value;
-        (bool succ,) = owner.call{value: msg.value}("");
+        (bool succ,) = owner.call{value: address(this).balance}("");
         require(succ, "external call");
     }
 

@@ -529,7 +529,7 @@ donation-inc-onlyif-donate,v21,1,"`donation[a]` can never increase so the proper
 exists-unique-donation-change,v21,1,"No call is non-reverting so the property is vacuously true."
 goal-not-change,v21,1,
 msg-value-not-negative,v21,1,
-no-deadlock,v21,0,"All methods always revert, and the contract can receive ETH when it address is specified in a coinbase transaction or in a `selfdestruct`, meaning the property is not vacuously true."
+no-deadlock,v21,1,"No one can make a donation, so the property is vacuously true."
 no-donate-after-deadline,v21,1,
 no-receive-after-deadline,v21,0,
 no-wd-if-no-goal,v21,1,"All methods always revert."
